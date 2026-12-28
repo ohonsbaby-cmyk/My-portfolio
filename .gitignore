@@ -1,0 +1,10 @@
+# Local screenshots / tooling state — not part of the website
+.openchamber/
+tools/chrome-tmp/
+tools/server.pid
+tools/source/sheets/
+
+# OS / editor clutter
+Thumbs.db
+.DS_Store
+*.log

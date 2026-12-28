@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" role="img" aria-label="Illustrated placeholder portrait of Charity Abohi">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0E2742"/>
+      <stop offset=".55" stop-color="#123C6E"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="58%">
+      <stop offset="0" stop-color="#3B82F6" stop-opacity=".55"/>
+      <stop offset=".6" stop-color="#2563EB" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#2563EB" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C98E5E"/>
+      <stop offset=".6" stop-color="#AE7146"/>
+      <stop offset="1" stop-color="#8E5530"/>
+    </linearGradient>
+    <linearGradient id="neck" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8E5530"/>
+      <stop offset="1" stop-color="#A96B3F"/>
+    </linearGradient>
+    <linearGradient id="blazer" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2F6BF0"/>
+      <stop offset=".55" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#173E9E"/>
+    </linearGradient>
+    <linearGradient id="lapel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1E40AF"/>
+      <stop offset="1" stop-color="#15307F"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#DCE6F5"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#122A45"/>
+      <stop offset="1" stop-color="#081524"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FDE68A"/>
+      <stop offset="1" stop-color="#F59E0B"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="640" height="800"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="640" height="800" fill="url(#bg)"/>
+
+    <!-- decorative geometry -->
+    <circle cx="566" cy="110" r="220" fill="none" stroke="#FFFFFF" stroke-opacity=".10" stroke-width="1.5"/>
+    <circle cx="566" cy="110" r="165" fill="none" stroke="#5EEAD4" stroke-opacity=".28" stroke-width="1.5" stroke-dasharray="3 9" stroke-linecap="round"/>
+    <circle cx="52" cy="712" r="190" fill="none" stroke="#5EEAD4" stroke-opacity=".22" stroke-width="1.5"/>
+    <circle cx="52" cy="712" r="138" fill="none" stroke="#FFFFFF" stroke-opacity=".08" stroke-width="1.5"/>
+    <g fill="#5EEAD4" fill-opacity=".7">
+      <circle cx="92" cy="118" r="4"/><circle cx="122" cy="118" r="4"/><circle cx="152" cy="118" r="4"/>
+      <circle cx="92" cy="148" r="4"/><circle cx="122" cy="148" r="4"/><circle cx="152" cy="148" r="4"/>
+    </g>
+    <circle cx="320" cy="410" r="300" fill="url(#glow)"/>
+
+    <!-- hair bun + main hair -->
+    <circle cx="320" cy="228" r="58" fill="url(#hair)"/>
+    <path d="M286 196a46 46 0 0 1 64-10" fill="none" stroke="#5EEAD4" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="320" cy="330" rx="132" ry="128" fill="url(#hair)"/>
+
+    <!-- neck -->
+    <path d="M284 486h72v92c0 20-16 34-36 34s-36-14-36-34z" fill="url(#neck)"/>
+
+    <!-- ears -->
+    <ellipse cx="238" cy="412" rx="15" ry="24" fill="#9E6238"/>
+    <ellipse cx="402" cy="412" rx="15" ry="24" fill="#9E6238"/>
+
+    <!-- face -->
+    <ellipse cx="320" cy="394" rx="83" ry="100" fill="url(#skin)"/>
+    <!-- hairline -->
+    <path d="M242 388c8-58 40-94 82-94 41 0 70 32 76 90-14-32-38-52-72-54-38-2-66 18-86 58z" fill="url(#hair)"/>
+    <!-- warm highlight -->
+    <ellipse cx="356" cy="420" rx="46" ry="58" fill="#FFFFFF" fill-opacity=".05"/>
+
+    <!-- earring -->
+    <circle cx="238" cy="450" r="13" fill="none" stroke="url(#ring)" stroke-width="5"/>
+
+    <!-- shoulders / blazer -->
+    <path d="M52 800c8-118 96-196 206-226l62 74 62-74c110 30 198 108 206 226z" fill="url(#blazer)"/>
+    <!-- shirt -->
+    <path d="M258 574l62 122 62-122c-18-11-38-17-62-17s-44 6-62 17z" fill="url(#shirt)"/>
+    <!-- lapels -->
+    <path d="M258 574l-50 22 92 160 20-60z" fill="url(#lapel)"/>
+    <path d="M382 574l50 22-92 160-20-60z" fill="url(#lapel)"/>
+    <!-- collar notch lines -->
+    <path d="M230 606l32-12M410 606l-32-12" stroke="#0F2A57" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+    <!-- pocket square -->
+    <path d="M446 730l26-16 12 34-10 8z" fill="#2DD4BF"/>
+    <!-- subtle blazer highlight -->
+    <path d="M84 760c14-84 74-144 154-172" fill="none" stroke="#93C5FD" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- foreground sparkle -->
+    <g fill="#FDE68A">
+      <path d="M540 640l8 20 20 8-20 8-8 20-8-20-20-8 20-8z" fill-opacity=".9"/>
+      <circle cx="112" cy="560" r="6" fill="#5EEAD4"/>
+    </g>
+  </g>
+</svg>
