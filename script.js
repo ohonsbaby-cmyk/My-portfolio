@@ -618,11 +618,13 @@
       "name": p.name,
       "jobTitle": p.roles.join(" | "),
       "description": p.heroIntro,
+      "url": base || undefined,
+      "image": p.portrait ? (base ? base + p.portrait : p.portrait) : undefined,
       "email": "mailto:" + p.email,
       "telephone": p.phoneDisplay,
       "address": { "@type": "PostalAddress", "addressCountry": p.location },
       "sameAs": [p.behance, p.linkedin],
-      "knowsAbout": (C.skills && C.skills.items ? C.skills.items.map(function (s) { return s.name; }) : []).concat(["Figma", "FigJam", "Canva"])
+      "knowsAbout": (C.skills && C.skills.items ? C.skills.items.map(function (s) { return s.name; }) : []).concat(["Figma", "FigJam", "Canva", "CorelDRAW", "Adobe Photoshop"])
     };
     var graph = [
       person,

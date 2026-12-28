@@ -47,13 +47,13 @@ window.PORTFOLIO = {
       "I'm a Product Designer passionate about transforming complex problems into simple, intuitive and meaningful digital experiences.",
     heroIntro:
       "With a background in Law and around three years of experience, I bring structure, empathy and careful attention to detail to every product I design.",
-    portrait: "assets/img/portrait.svg",
-    portraitAlt: "Illustrated placeholder portrait of Charity Abohi",
-    portraitIsPlaceholder: true,
+    portrait: "assets/img/charity-portrait.jpg",
+    portraitAlt: "Charity Abohi, Product Designer",
+    portraitIsPlaceholder: false,
 
-    /* Résumé: add your PDF to assets/ and paste its path here to make the
-       Resume link open the file. Leave empty to show the résumé snapshot. */
-    resumeUrl: ""
+    /* Résumé / CV: the Resume links open this PDF in a new tab. Leave it
+       empty ("") to show the built-in résumé snapshot dialog instead. */
+    resumeUrl: "assets/Charity-Abohi-CV.pdf"
   },
 
   heroStats: [
@@ -448,28 +448,32 @@ window.PORTFOLIO = {
   },
 
   /* ------------------------------------------------------------------
-     7. RÉSUMÉ SNAPSHOT (shown when profile.resumeUrl is empty)
+     7. RÉSUMÉ SNAPSHOT (fallback dialog, shown only when
+        profile.resumeUrl is empty). Mirrors assets/Charity-Abohi-CV.pdf.
      ------------------------------------------------------------------ */
   resume: {
     summary:
-      "Product Designer and UI/UX Designer with around three years of experience and a background in Law. I turn complex problems into clear, intuitive and meaningful digital experiences across mobile apps, web platforms and landing pages.",
+      "Product Designer with 3+ years of experience creating web and mobile digital products. Experienced across UX research, user flows, wireframing, prototyping, usability testing, design systems, responsive design and accessibility. Proficient in Figma and focused on building clear, inclusive, and user-centered experiences that solve real problems.",
     facts: [
       { label: "Experience", value: "3+ years" },
-      { label: "Current role", value: "Product Designer, Vaf Foundation Limited" },
-      { label: "Background", value: "Law graduate" },
+      { label: "Based in", value: "Ibadan, Oyo State, Nigeria" },
+      { label: "Education", value: "LL.B, Ambrose Alli University (2011)" },
       { label: "Availability", value: "Freelance & full-time" }
     ],
     strengths: [
-      "UI/UX Design",
-      "User Research",
-      "Wireframing & Prototyping",
-      "Design Systems",
+      "UX Research",
       "User Flows",
-      "Journey Mapping",
+      "Information Architecture",
+      "Wireframing",
+      "Prototyping",
+      "Usability Testing",
+      "Design Systems",
+      "Responsive Design",
       "Accessibility",
-      "Visual Identity"
+      "Interaction Design",
+      "Visual Design"
     ],
-    tools: ["Figma", "FigJam", "Canva"]
+    tools: ["Figma", "FigJam", "Canva", "CorelDRAW", "Adobe Photoshop"]
   },
 
   /* ------------------------------------------------------------------

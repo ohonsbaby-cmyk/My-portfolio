@@ -31,7 +31,8 @@ Double-clicking `index.html` also loads the site, but Chrome blocks self-hosted 
 | `script.js` | Renders every section from `content.js` + all interactions (menus, lightbox, dialogs, scroll-spy) |
 | `content.js` | **Single source of truth** — all text, links, images and project data |
 | `assets/fonts/` | Self-hosted Manrope + Inter (variable `.woff2`, latin subset) — no Google Fonts request |
-| `assets/img/` | Logo/favicons, social share image (`og-image.jpg`), placeholder portrait (`portrait.svg`) |
+| `assets/Charity-Abohi-CV.pdf` | Charity’s CV / résumé (one page, A4) — opened by every **Resume** link |
+| `assets/img/` | Charity’s portrait (`charity-portrait.jpg`), logo/favicons, social share card (`og-image.jpg`); `portrait.svg` is the retired illustration placeholder |
 | `assets/projects/` | Final optimised JPEGs for the five case studies |
 | `site.webmanifest` | App name, colours and icons for installing on a phone/desktop |
 | `robots.txt` | Tells search engines the site can be indexed |
@@ -43,12 +44,12 @@ Double-clicking `index.html` also loads the site, but Chrome blocks self-hosted 
 | File / folder | What it is |
 | --- | --- |
 | `tools/serve.ps1` | Local static preview server used for testing |
-| `tools/deploy-github.ps1` | Pushes the 43 deployable files as one commit to `ohonsbaby-cmyk/My-portfolio` through the GitHub REST API — no git needed |
+| `tools/deploy-github.ps1` | Pushes the deployable files (everything listed above) as one commit to `ohonsbaby-cmyk/My-portfolio` through the GitHub REST API — no git needed; Vercel then redeploys automatically |
 | `tools/source/` | Untouched Behance originals and working files used to produce the final JPEGs (~30 MB — safe to delete or keep out of your deployment) |
 | `tools/process-assets.ps1` | Re-creates every final image in `assets/projects/` from `tools/source/` |
 | `tools/make-sheets.ps1` | Builds contact-sheet previews of `tools/source/` originals (used while choosing crops) |
 | `tools/rentease-cover.html` | Design source of the RentEase placeholder cover |
-| `tools/og-card.html` | Design source of `assets/img/og-image.jpg` (1200×630 social card) |
+| `tools/og-card.html` | Design source of `assets/img/og-image.jpg` (1200×630 social card, uses `charity-portrait.jpg`) |
 | `.openchamber/` | Screenshots captured during testing — not part of the site |
 
 When you publish, you only need `index.html`, `styles.css`, `script.js`, `content.js`, `site.webmanifest`, `robots.txt` and `assets/`. Uploading the whole folder also works; the extra folders are simply never requested by the page.
@@ -80,18 +81,17 @@ Almost everything lives in **`content.js`**. Open it in any text editor, change 
 
 > **Also in `index.html`:** the `<title>`, meta description, Open Graph/Twitter tags and the static hero text (used before JavaScript runs) are written there for SEO. Update them if you change the name, headline or positioning significantly. `script.js` rewrites the visible name, role, headline and browser title from `content.js` at load, so the page and the config never disagree.
 
-### 3.1 Replace the portrait (placeholder today)
+### 3.1 The portrait
 
-The hero currently shows an **illustrated placeholder portrait** (`assets/img/portrait.svg`) with a visible “Illustrated placeholder portrait” caption.
+The hero shows Charity’s photo, `assets/img/charity-portrait.jpg` — a 4:5 crop (800×1000 px, ~96 KB) prepared from the photo she supplied. `profile.portrait`, `profile.portraitAlt` and `profile.portraitIsPlaceholder: false` in `content.js` point to it, and the social card `assets/img/og-image.jpg` uses the same photo.
 
-1. Save your photo as `assets/img/charity-portrait.jpg` (portrait crop, about **4:5**, e.g. 800×1000 px, under ~200 KB).
-2. In `content.js` → `profile`:
-   ```js
-   portrait: "assets/img/charity-portrait.jpg",
-   portraitAlt: "Charity Abohi, Product Designer",
-   portraitIsPlaceholder: false,
-   ```
-3. Refresh. The “Illustrated placeholder portrait” caption disappears automatically when `portraitIsPlaceholder` is `false`.
+To use a different photo:
+
+1. Save it over `assets/img/charity-portrait.jpg` (keep the filename; portrait crop about **4:5**, e.g. 800×1000 px, under ~200 KB) — or save under a new name and update `profile.portrait` in `content.js`.
+2. Update `profile.portraitAlt` so it describes the new photo.
+3. Optional: re-capture the social card from `tools/og-card.html` (§8).
+
+The old illustrated placeholder (`assets/img/portrait.svg`) is no longer used; setting `portrait: "assets/img/portrait.svg"` and `portraitIsPlaceholder: true` would restore it.
 
 ### 3.2 RentEase cover (placeholder today)
 
@@ -120,18 +120,17 @@ The other four projects use real covers captured from their public Behance case 
 - **Image tips:** JPEG, sRGB, longest side 1200–1600 px, quality ~82–86, under ~250 KB. Gallery images open in a lightbox (`object-fit: contain`), so any ratio works; keep the cover close to 808:632 for a tidy grid.
 - **Tools / team / role:** these are factual credits. Only list what the case study itself states; leave `tools: ""` to hide the row.
 
-### 3.4 Link your résumé PDF (optional)
+### 3.4 The CV / résumé PDF
 
-No PDF résumé was supplied, so **Resume** currently opens an accessible “Resume at a glance” dialog built from the verified facts in `content.js → resume`, with a “Request Full Résumé” email button.
+Every **Resume** link (desktop nav, mobile menu and footer) opens `assets/Charity-Abohi-CV.pdf` in a new tab. The PDF is the exact file Charity supplied; it is wired up through `profile.resumeUrl` in `content.js`:
 
-To link a real PDF instead:
+```js
+resumeUrl: "assets/Charity-Abohi-CV.pdf"
+```
 
-1. Put the file at `assets/Charity-Abohi-Resume.pdf`.
-2. In `content.js` → `profile`:
-   ```js
-   resumeUrl: "assets/Charity-Abohi-Resume.pdf"
-   ```
-3. Refresh. Both the desktop nav, the mobile menu and the footer Résumé links become normal links that open the PDF in a new tab; the dialog is no longer used. Remove the `resumeUrl` line (set it back to `""`) to return to the snapshot dialog.
+- **To update the CV:** overwrite `assets/Charity-Abohi-CV.pdf` with the new PDF (keep the filename), or save under a new name and change `resumeUrl`.
+- **To use a different path:** `resumeUrl` is relative to the site root (e.g. `"assets/my-cv.pdf"`).
+- **Fallback dialog:** if `resumeUrl` is set back to `""`, the Resume links open the built-in “Resume at a glance” dialog instead, built from `content.js → resume` (kept in sync with the CV).
 
 ### 3.5 Replacing the logo
 
@@ -141,7 +140,8 @@ The logo is a simple “C” monogram on a navy-to-royal-blue rounded square. It
 
 | Asset | Size | File |
 | --- | --- | --- |
-| Portrait | 4:5 (min 640×800) | `assets/img/portrait.svg` → your `charity-portrait.jpg` |
+| Portrait | 4:5 (800×1000) | `assets/img/charity-portrait.jpg` |
+| CV / résumé | A4 PDF | `assets/Charity-Abohi-CV.pdf` |
 | Project covers | 808×632 (ratio 808 / 632) | `assets/projects/<id>/cover.jpg` |
 | Gallery screens | 1000–1400 px wide | `assets/projects/<id>/*.jpg` |
 | Social share card | 1200×630 | `assets/img/og-image.jpg` |
@@ -151,11 +151,12 @@ The logo is a simple “C” monogram on a navy-to-royal-blue rounded square. It
 
 ## 4. What is real, what is placeholder
 
-Everything factual on this site was taken from Charity’s public **Behance** profile and case studies and her **LinkedIn** profile. Nothing was invented — no clients, metrics, awards or dates were added.
+Everything factual on this site was taken from Charity’s public **Behance** profile and case studies, her **LinkedIn** profile, and the **CV and photo she supplied** (added December 2026). Nothing was invented — no clients, metrics, awards or dates were added.
 
 **Verified and real**
 
 - Name, positioning, the three role titles, contact email, phone number, Behance and LinkedIn URLs.
+- Portrait photo (`assets/img/charity-portrait.jpg`) and CV (`assets/Charity-Abohi-CV.pdf`) — both supplied by Charity. The CV content (3+ years’ experience; roles at Designcave, Analytica Haven, Tech4Dev and Vans Foundation Tech Stars; LL.B from Ambrose Alli University, 2011; certifications; skills and tools) is mirrored in the résumé fallback dialog.
 - All five case studies, in the requested order, with their exact Behance URLs:
   1. RentEase — Smart Rental Mobile App (`/gallery/250908787/…`)
   2. EcoLoop — Sustainable Waste Management (`/gallery/251094997/…`), including its “Top 15 Real-World Solutions — Women Techsters Fellowship” recognition
@@ -168,34 +169,35 @@ Everything factual on this site was taken from Charity’s public **Behance** pr
 
 | Item | Why | How to swap |
 | --- | --- | --- |
-| Portrait illustration | No professional photo was supplied | §3.1 |
 | RentEase cover | Real cover/modules not publicly viewable (gated on Behance) | §3.2 |
-| Résumé snapshot dialog | No PDF résumé was supplied | §3.4 |
-| Logo monogram & social card | Designed for this site from her initials | §3.5 |
+| Logo monogram | Designed for this site from her initials (no logo file was supplied) | §3.5 |
+
+The portrait and the CV are real files supplied by Charity — they are no longer placeholders. The résumé snapshot dialog still exists in the code, but only appears if `profile.resumeUrl` is cleared.
 
 **Notes on images**
 
 - Covers/screens for EcoLoop, Zavixo, Tendali and Choprite are real assets captured from the public Behance case studies, cropped and re-encoded to JPEG (`tools/process-assets.ps1` documents every crop). Tiny Behance UI text inside a screenshot may not be legible at thumbnail size — the lightbox shows the full-resolution version.
 - Tendali’s cover was recomposed from the same real title artwork to avoid cutting a credits line in half; its full title slide is the first lightbox image.
 - Behance’s RentEase page is behind an age/owner gate and returned no modules, so no real RentEase screens exist on this site.
+- Charity’s portrait was resized from her supplied photo to a 4:5, 800×1000 JPEG with metadata stripped; the social share card was regenerated from `tools/og-card.html` using the same photo.
 
 ---
 
 ## 5. Publishing the site
 
-The site is pure static files and is already pushed to GitHub:
+The site is pure static files, pushed to GitHub and deployed on Vercel:
 
-**Repository:** <https://github.com/ohonsbaby-cmyk/My-portfolio> — branch `main`, 43 files (commit “Launch Charity Abohi portfolio”).
+- **Live site:** <https://charityabohi.vercel.app/>
+- **Repository:** <https://github.com/ohonsbaby-cmyk/My-portfolio> — branch `main`
+- **Vercel project:** `charityabohi` (team `empress-project`), connected to the repo
 
-`vercel.json` is part of the repo, so it is ready to import into Vercel exactly as it is.
+`vercel.json` is part of the repo and is read by every deployment (clean URLs + security headers).
 
-### Option A — Vercel (recommended; nothing else to add to the repo)
+### Option A — Vercel (already set up)
 
-1. Go to <https://vercel.com/new> and sign in with GitHub (free Hobby plan).
-2. Under **Import Git Repository** choose `ohonsbaby-cmyk/My-portfolio` → **Import**.
-3. Leave every setting at its default — Vercel detects a static site (Framework Preset: **Other**, no build command, no output directory) and reads `vercel.json` for clean URLs and security headers. Do not add a build command.
-4. Click **Deploy**. In roughly 20–60 seconds the site is live at `https://my-portfolio-<hash>.vercel.app` (add a custom domain under Project → Settings → Domains, see §6).
-5. Every new commit on `main` becomes a new production deployment automatically; other branches get preview URLs.
+The repo is already imported into Vercel: **every push to `main` triggers a new production deployment automatically** (usually live in under a minute). Other branches get preview URLs.
+
+To re-create the setup on another Vercel account: <https://vercel.com/new> → Import Git Repository → `ohonsbaby-cmyk/My-portfolio` → leave every setting at its default (Framework Preset **Other**, no build command, no output directory) → **Deploy**. Add a custom domain under Project → Settings → Domains (see §6).
 
 ### Option B — GitHub Pages (free, one toggle in the repo)
 
@@ -219,7 +221,7 @@ The site is pure static files and is already pushed to GitHub:
 
 ### Publishing changes from this computer
 
-`tools/deploy-github.ps1` uploads the 43 deployable files to `ohonsbaby-cmyk/My-portfolio` through the GitHub API — no git or build tools needed. It reads the GitHub token from the `GITHUB_TOKEN` environment variable if one is set, and otherwise from `tools/.env` (already set up on this computer):
+`tools/deploy-github.ps1` uploads every deployable file (45 at the time of writing: the site root files plus `assets/**`) to `ohonsbaby-cmyk/My-portfolio` through the GitHub API — no git or build tools needed. It reads the GitHub token from the `GITHUB_TOKEN` environment variable if one is set, and otherwise from `tools/.env` (already set up on this computer):
 
 ```text
 GITHUB_TOKEN=github_pat_...
@@ -233,7 +235,9 @@ After editing `content.js`, text or images, publish with:
 powershell -ExecutionPolicy Bypass -File .\tools\deploy-github.ps1 -Repo My-portfolio -Message "Update portfolio"
 ```
 
-The script creates one commit on `main` (the first run seeds an empty repo automatically), turns on GitHub Pages when the token allows it, prints the live URL, and never prints or stores the token. To rotate the token, create a new one on GitHub and replace the value in `tools/.env`.
+The script creates one commit on `main` (the first run seeds an empty repo automatically), tries to turn on GitHub Pages when the token allows it, prints the live URL, and never prints or stores the token. To rotate the token, create a new one on GitHub and replace the value in `tools/.env`.
+
+After a successful push, Vercel picks up the new commit on `main` and redeploys <https://charityabohi.vercel.app/> automatically — wait about 30–60 seconds, then hard-refresh (`Ctrl+F5`). The deployment status is visible under the commit on GitHub (the “Vercel” check) or at <https://vercel.com/empress-project/charityabohi>.
 
 ---
 
@@ -263,18 +267,18 @@ Remove any conflicting old `A`, `AAAA` or parking records. DNS changes can take 
 
 Once DNS resolves, each host issues a free TLS certificate automatically (Let's Encrypt). In Netlify/Vercel/Cloudflare, enable “Force HTTPS” / “Always use HTTPS”. GitHub Pages: tick **Enforce HTTPS** after the certificate is issued.
 
-**Step 4 — Tell the page its final address (recommended after going live)**
+**Step 4 — Tell the page its final address**
 
-In `index.html` `<head>`:
+The page currently points its canonical/Open Graph URLs at the Vercel address `https://charityabohi.vercel.app/`. If you connect a custom domain (e.g. `charityabohi.com`), update these four lines in `index.html` `<head>` to the new address and push again:
 
-1. Change `og:image` and `twitter:image` to the full URL:
-   `https://charityabohi.com/assets/img/og-image.jpg`
-2. Add the two lines already noted in the comment there:
-   ```html
-   <link rel="canonical" href="https://charityabohi.com/">
-   <meta property="og:url" content="https://charityabohi.com/">
-   ```
-   Social platforms (LinkedIn, X, WhatsApp, Slack) need absolute URLs to show the preview card image.
+```html
+<link rel="canonical" href="https://charityabohi.com/">
+<meta property="og:url" content="https://charityabohi.com/">
+<meta property="og:image" content="https://charityabohi.com/assets/img/og-image.jpg">
+<meta name="twitter:image" content="https://charityabohi.com/assets/img/og-image.jpg">
+```
+
+Social platforms (LinkedIn, X, WhatsApp, Slack) need absolute URLs to show the preview card image.
 
 The structured data (JSON-LD: `Person`, `ProfilePage`, `ItemList`) is generated at runtime from `content.js` and automatically uses whatever domain the page is served from, so it needs no editing.
 
@@ -292,10 +296,11 @@ The structured data (JSON-LD: `Person`, `ProfilePage`, `ItemList`) is generated 
 
 **Tested during the build**
 
-- Desktop 1440×900, tablet 768×1024, mobile 390×844: hero, projects, about, skills, process, contact, footer, résumé dialog, lightbox, mobile menu (open, link click, Esc, outside click).
+- Desktop 1440×900, tablet 768×1024, mobile 390×844: hero with the real portrait, projects, about, skills, process, contact, footer, Resume → CV PDF link, lightbox, mobile menu (open, link click, Esc, outside click). The résumé fallback dialog was tested before the CV was added.
 - All five Behance project links plus the Behance profile and LinkedIn profile open the correct pages; all `mailto:` buttons target `charitydesign12@gmail.com` with the pre-filled subject/body; `tel:` uses `+2348168884379`.
 - Lightbox for every gallery (EcoLoop 3, Zavixo 4, Tendali 6, Choprite 6): open, next/prev, thumbnails, counter, Esc/backdrop close.
 - Local HTML validated while rendered: no `undefined`, `NaN`, `[object Object]` or missing asset references; zero console errors; JSON-LD parses.
+- December 2026 update: portrait photo, CV PDF, absolute canonical/OG URLs and regenerated social card added; verified locally and on the live Vercel deployment.
 
 ---
 
