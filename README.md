@@ -35,6 +35,7 @@ Double-clicking `index.html` also loads the site, but Chrome blocks self-hosted 
 | `assets/projects/` | Final optimised JPEGs for the five case studies |
 | `site.webmanifest` | App name, colours and icons for installing on a phone/desktop |
 | `robots.txt` | Tells search engines the site can be indexed |
+| `vercel.json` | Vercel config: clean URLs + security headers (ignored by other hosts) |
 | `README.md` | This guide |
 
 ### Development-only (not needed by visitors)
@@ -42,6 +43,7 @@ Double-clicking `index.html` also loads the site, but Chrome blocks self-hosted 
 | File / folder | What it is |
 | --- | --- |
 | `tools/serve.ps1` | Local static preview server used for testing |
+| `tools/deploy-github.ps1` | Pushes the 43 deployable files as one commit to `ohonsbaby-cmyk/My-portfolio` through the GitHub REST API — no git needed |
 | `tools/source/` | Untouched Behance originals and working files used to produce the final JPEGs (~30 MB — safe to delete or keep out of your deployment) |
 | `tools/process-assets.ps1` | Re-creates every final image in `assets/projects/` from `tools/source/` |
 | `tools/make-sheets.ps1` | Builds contact-sheet previews of `tools/source/` originals (used while choosing crops) |
@@ -181,34 +183,57 @@ Everything factual on this site was taken from Charity’s public **Behance** pr
 
 ## 5. Publishing the site
 
-The site is pure static files — any free host works. Pick one:
+The site is pure static files and is already pushed to GitHub:
 
-### Option A — Netlify Drop (fastest, no account needed to start)
+**Repository:** <https://github.com/ohonsbaby-cmyk/My-portfolio> — branch `main`, 43 files (commit “Launch Charity Abohi portfolio”).
+
+`vercel.json` is part of the repo, so it is ready to import into Vercel exactly as it is.
+
+### Option A — Vercel (recommended; nothing else to add to the repo)
+
+1. Go to <https://vercel.com/new> and sign in with GitHub (free Hobby plan).
+2. Under **Import Git Repository** choose `ohonsbaby-cmyk/My-portfolio` → **Import**.
+3. Leave every setting at its default — Vercel detects a static site (Framework Preset: **Other**, no build command, no output directory) and reads `vercel.json` for clean URLs and security headers. Do not add a build command.
+4. Click **Deploy**. In roughly 20–60 seconds the site is live at `https://my-portfolio-<hash>.vercel.app` (add a custom domain under Project → Settings → Domains, see §6).
+5. Every new commit on `main` becomes a new production deployment automatically; other branches get preview URLs.
+
+### Option B — GitHub Pages (free, one toggle in the repo)
+
+1. Open <https://github.com/ohonsbaby-cmyk/My-portfolio/settings/pages>.
+2. Under **Build and deployment** choose Source: **Deploy from a branch**, Branch: **main**, folder **/ (root)** → **Save**.
+3. In about a minute the site is live at <https://ohonsbaby-cmyk.github.io/My-portfolio/>.
+4. Updating = commit new files to `main` (or run `tools/deploy-github.ps1 -Repo My-portfolio`, below).
+
+> The repo contains `.nojekyll`, so GitHub serves the files as-is without a Jekyll build. `vercel.json` is ignored by GitHub Pages and harmless there.
+
+### Option C — Netlify Drop (fastest without connecting an account)
 
 1. Go to <https://app.netlify.com/drop>.
-2. Drag the **project folder** into the drop zone (or just the files listed in §2).
-3. Netlify gives you a live `https://<random-name>.netlify.app` URL in seconds. Create a free account to keep it and rename the site (Site settings → Change site name).
-4. Every later update: drag the folder again, or connect a GitHub repo (below) for automatic deploys.
-
-### Option B — GitHub Pages (free, version-controlled)
-
-1. Create a GitHub repository (e.g. `charity-portfolio`) and upload `index.html`, `styles.css`, `script.js`, `content.js`, `site.webmanifest`, `robots.txt` and the `assets` folder (the `tools` and `.openchamber` folders can stay out).
-2. Repository → **Settings → Pages** → Source: `Deploy from a branch`, Branch: `main` / `root` → Save.
-3. In ~1 minute the site is live at `https://<username>.github.io/<repo>/`.
-4. Updating = commit new files to `main`.
-
-### Option C — Vercel (free hobby plan)
-
-1. <https://vercel.com/new> → import the Git repo, or use the Vercel CLI (`npx vercel`) in the folder.
-2. Framework preset: **Other**; build command: none; output directory: `.` (root).
-3. Deploy. You get `https://<project>.vercel.app`.
+2. Drag the **project folder** into the drop zone.
+3. Netlify gives you a live `https://<random-name>.netlify.app` URL in seconds. Create a free account to keep it and rename the site, or connect it to GitHub for automatic deploys.
 
 ### Option D — Cloudflare Pages
 
-1. Cloudflare dashboard → **Workers & Pages → Create → Pages → Upload assets** (or connect Git).
-2. Upload the site files / repo, name the project, Deploy.
+1. Cloudflare dashboard → **Workers & Pages → Create → Pages** → connect the GitHub repo `My-portfolio` (or upload the folder).
+2. Framework preset: **None**; build command: empty; output directory: `/`. Deploy.
 
-> **Netlify / Vercel / Cloudflare via Git:** these platforms usually auto-detect a framework. If asked, choose “Other / No framework”, leave the build command empty and set the output/publish directory to the folder containing `index.html` (the repo root).
+### Publishing changes from this computer
+
+`tools/deploy-github.ps1` uploads the 43 deployable files to `ohonsbaby-cmyk/My-portfolio` through the GitHub API — no git or build tools needed. It reads the GitHub token from the `GITHUB_TOKEN` environment variable if one is set, and otherwise from `tools/.env` (already set up on this computer):
+
+```text
+GITHUB_TOKEN=github_pat_...
+```
+
+`tools/.env` is ignored by git (see `.gitignore`), is never part of the uploaded files and must stay private — do not paste its contents into the site, a chat or a commit. The token is a fine-grained token for `ohonsbaby-cmyk/My-portfolio` with **Contents: Read and write** (add **Pages: Read and write** if you want the script to switch on GitHub Pages by itself).
+
+After editing `content.js`, text or images, publish with:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\tools\deploy-github.ps1 -Repo My-portfolio -Message "Update portfolio"
+```
+
+The script creates one commit on `main` (the first run seeds an empty repo automatically), turns on GitHub Pages when the token allows it, prints the live URL, and never prints or stores the token. To rotate the token, create a new one on GitHub and replace the value in `tools/.env`.
 
 ---
 

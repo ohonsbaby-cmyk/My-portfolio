@@ -4,6 +4,11 @@ tools/chrome-tmp/
 tools/server.pid
 tools/source/sheets/
 
+# Local secrets (GitHub token for tools/deploy-github.ps1) — NEVER commit or deploy
+.env
+tools/.env
+tools/*.env
+
 # OS / editor clutter
 Thumbs.db
 .DS_Store
