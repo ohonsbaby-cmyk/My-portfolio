@@ -14,7 +14,9 @@
                              to show the built-in résumé snapshot instead.
    • Swap a project cover  → overwrite the image in assets/projects/<id>/
                              or point project.cover to a new image path.
-   • Add a project screen  → add { src, alt, caption } to project.gallery.
+   • Add a project screen  → add { src, label, alt, caption } to project.gallery.
+   • Link a live website   → set url, linkLabel and linkSr on the project
+                             instead of linking to Behance. 
    • Project order         → reorder the objects inside projects[].
    ===================================================================== */
 
@@ -58,7 +60,7 @@ window.PORTFOLIO = {
 
   heroStats: [
     { value: "3", suffix: "+", label: "Years of design experience" },
-    { value: "5", label: "Featured case studies" },
+    { value: "6", label: "Featured projects" },
     { value: "Law", label: "Background & training" }
   ],
 
@@ -82,7 +84,7 @@ window.PORTFOLIO = {
     lede: "I make complex products feel clear, calm and human — grounded in research, shaped by structure and refined through iteration.",
     paragraphs: [
       "I'm Charity Abohi, a Product Designer and UI/UX Designer with a background in Law. My legal training taught me to think in structure, notice the details others miss and advocate for people — and I bring that same discipline to every product I design.",
-      "Over the past three years, I've worked across mobile apps, web platforms and landing experiences — from smart rental and sustainable waste management to caregiving, events and nutrition. I love taking a messy, real-world problem and designing the simplest path through it."
+      "Over the past three years, I've worked across mobile apps, web platforms, e-commerce and landing experiences — from smart rental and sustainable waste management to online retail, caregiving, events and nutrition. I love taking a messy, real-world problem and designing the simplest path through it."
     ],
     philosophy:
       "Great design feels effortless. It meets people where they are, respects their time and turns complexity into clarity.",
@@ -213,7 +215,7 @@ window.PORTFOLIO = {
     eyebrow: "Selected Projects",
     title: "Real problems, thoughtfully designed.",
     lead:
-      "Five case studies across mobile apps, web and sustainability — each grounded in research and shaped around the people who use it. Open any project to explore the full story on Behance.",
+      "Six projects across mobile apps, web, e-commerce and sustainability — each grounded in research and shaped around the people who use it. Open any project to explore the full story or visit the live site.",
     behanceLabel: "View Behance profile"
   },
 
@@ -432,6 +434,67 @@ window.PORTFOLIO = {
           label: "Progress Tracker",
           alt: "Choprite Progress Tracker screens with a calorie tracker bar chart, daily history and weigh-in trend screens",
           caption: "Progress tracker — following calories and weight over time."
+        }
+      ]
+    },
+    {
+      id: "amrite",
+      name: "Amrite Collections",
+      subtitle: "Luxury Jewellery & Accessories E-Commerce",
+      category: "E-Commerce Website · Jewellery & Fashion",
+      description:
+        "An e-commerce website for Amrite Collections, a Nigerian royal-classic jewellery and accessories boutique in Ibadan. The storefront brings nine curated collections — necklaces, earrings, bracelets, bangles, rings, wristwatches, perfumes, brooches and fashion accessories — into a clear, elegant shopping experience with product pages, a wishlist and bag, and personal ordering through WhatsApp.",
+      role: "Product Designer",
+      team: "",
+      tools: "",
+      extraMeta: [{ label: "Live at", value: "amritecollections.vercel.app" }],
+      cover: "assets/projects/amrite/cover.jpg",
+      coverWidth: 1440,
+      coverHeight: 900,
+      coverRatio: "1440 / 900",
+      coverAlt:
+        "Amrite Collections home page: the headline Timeless Elegance. Beautifully Yours. in deep burgundy on a cream background beside gold hoop earrings in an arched frame on a plum background",
+      coverIsPlaceholder: false,
+      placeholderNote: "",
+      behanceUrl: "https://amritecollections.vercel.app/index.html",
+      linkLabel: "Visit Live Site",
+      linkSr: " for Amrite Collections (opens in a new tab)",
+      gallery: [
+        {
+          src: "assets/projects/amrite/hero.jpg",
+          label: "Home Page",
+          alt: "Amrite Collections home page hero with the headline Timeless Elegance. Beautifully Yours., Explore Collection and Shop Now buttons, and gold hoop earrings in an arched frame on a deep plum panel",
+          caption: "Home page — a burgundy-and-gold hero that leads with the brand promise and the collection."
+        },
+        {
+          src: "assets/projects/amrite/categories.jpg",
+          label: "Shop by Collection",
+          alt: "Amrite Collections Explore Our Collections section with category cards showing gold necklaces, ornate earrings and a gold bangle with black stones",
+          caption: "Explore Our Collections — nine curated categories, from necklaces and earrings to perfumes and fashion accessories."
+        },
+        {
+          src: "assets/projects/amrite/collections.jpg",
+          label: "Collections Page",
+          alt: "Amrite Collections page banner reading Our Collections, a row of nine category filters, and the start of the Necklaces collection",
+          caption: "Collections — a dedicated page for each of the nine categories."
+        },
+        {
+          src: "assets/projects/amrite/product.jpg",
+          label: "Product Page",
+          alt: "Amrite Collections product page for Quality Earrings priced at 5,500 naira, with a large product photo, Add to Bag and Order on WhatsApp buttons, and a You May Also Like section",
+          caption: "Product page — photography, price and availability with Add to Bag and Order on WhatsApp actions."
+        },
+        {
+          src: "assets/projects/amrite/story.jpg",
+          label: "Brand Story",
+          alt: "Amrite Collections About Us page banner reading Elegance, Within Your Reach. above the start of The Art of Everyday Elegance story section",
+          caption: "About — the brand story and philosophy behind Amrite Collections."
+        },
+        {
+          src: "assets/projects/amrite/mobile.jpg",
+          label: "Mobile Home",
+          alt: "Amrite Collections home page on a mobile phone with a compact header, the Timeless Elegance. Beautifully Yours. headline, stacked Explore Collection and Shop Now buttons, and the gold hoop earring image below",
+          caption: "Mobile — the responsive home page, built for browsing and ordering on WhatsApp on the go."
         }
       ]
     }

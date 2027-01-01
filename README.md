@@ -33,7 +33,7 @@ Double-clicking `index.html` also loads the site, but Chrome blocks self-hosted 
 | `assets/fonts/` | Self-hosted Manrope + Inter (variable `.woff2`, latin subset) — no Google Fonts request |
 | `assets/Charity-Abohi-CV.pdf` | Charity’s CV / résumé (one page, A4) — opened by every **Resume** link |
 | `assets/img/` | Charity’s portrait (`charity-portrait.jpg`), logo/favicons, social share card (`og-image.jpg`); `portrait.svg` is the retired illustration placeholder |
-| `assets/projects/` | Final optimised JPEGs for the five case studies |
+| `assets/projects/` | Final optimised JPEGs for the six projects |
 | `site.webmanifest` | App name, colours and icons for installing on a phone/desktop |
 | `robots.txt` | Tells search engines the site can be indexed |
 | `vercel.json` | Vercel config: clean URLs + security headers (ignored by other hosts) |
@@ -83,7 +83,7 @@ Almost everything lives in **`content.js`**. Open it in any text editor, change 
 
 ### 3.1 The portrait
 
-The hero shows Charity’s photo, `assets/img/charity-portrait.jpg` — a 4:5 crop (800×1000 px, ~96 KB) prepared from the photo she supplied. `profile.portrait`, `profile.portraitAlt` and `profile.portraitIsPlaceholder: false` in `content.js` point to it, and the social card `assets/img/og-image.jpg` uses the same photo.
+The hero shows Charity’s photo, `assets/img/charity-portrait.jpg` — a 4:5 crop (800×1000 px, ~125 KB) prepared from the updated photo she supplied in January 2027. `profile.portrait`, `profile.portraitAlt` and `profile.portraitIsPlaceholder: false` in `content.js` point to it, and the social card `assets/img/og-image.jpg` uses the same photo.
 
 To use a different photo:
 
@@ -109,15 +109,15 @@ To swap in the real cover:
    ```
 3. Optional: add real screens to its `gallery: [ { src, label, alt, caption }, … ]`. When `gallery` is empty no “Preview Screens” button is shown; as soon as it has entries the button appears.
 
-The other four projects use real covers captured from their public Behance case studies.
+The other five projects use real covers: four captured from their public Behance case studies and Amrite Collections captured from its live website.
 
 ### 3.3 Add or swap project images
 
-- Each project lives in `projects[]` with `id`, `name`, `subtitle`, `category`, `description`, `role`, `team`, `tools`, `cover`, `coverAlt`, `behanceUrl`, optional `recognition`, optional `extraMeta[]` and `gallery[]`.
-- **Cover:** overwrite `assets/projects/<id>/cover.jpg` (keep the filename) or change `cover` + `coverAlt` (+ `coverRatio` if it is not 808×632).
+- Each project lives in `projects[]` with `id`, `name`, `subtitle`, `category`, `description`, `role`, `team`, `tools`, `cover`, `coverAlt`, `behanceUrl`, optional `recognition`, optional `extraMeta[]` and `gallery[]`. To link a project to a live website instead of Behance, set `url` (and optionally `linkLabel` / `linkSr` for the button text and screen-reader label) — see the `amrite` entry.
+- **Cover:** overwrite `assets/projects/<id>/cover.jpg` (keep the filename) or change `cover` + `coverAlt` (+ `coverRatio`, `coverWidth`, `coverHeight` if it is not 808×632).
 - **Gallery slides:** each entry is `{ src, label, alt, caption }`. `label` is the small uppercase tag, `caption` is the sentence under the image. Slides appear in the same order in the lightbox. The cover is not repeated automatically.
 - **Alt text matters:** describe what is actually in the image (it is read by screen readers and shown if an image fails to load).
-- **Image tips:** JPEG, sRGB, longest side 1200–1600 px, quality ~82–86, under ~250 KB. Gallery images open in a lightbox (`object-fit: contain`), so any ratio works; keep the cover close to 808:632 for a tidy grid.
+- **Image tips:** JPEG, sRGB, longest side 1200–1600 px, quality ~82–86, under ~250 KB. Gallery images open in a lightbox (`object-fit: contain`), so any ratio works; keep the cover close to 808:632 for a tidy grid (Amrite Collections uses 1440×900, 16:10).
 - **Tools / team / role:** these are factual credits. Only list what the case study itself states; leave `tools: ""` to hide the row.
 
 ### 3.4 The CV / résumé PDF
@@ -142,7 +142,7 @@ The logo is a simple “C” monogram on a navy-to-royal-blue rounded square. It
 | --- | --- | --- |
 | Portrait | 4:5 (800×1000) | `assets/img/charity-portrait.jpg` |
 | CV / résumé | A4 PDF | `assets/Charity-Abohi-CV.pdf` |
-| Project covers | 808×632 (ratio 808 / 632) | `assets/projects/<id>/cover.jpg` |
+| Project covers | 808×632 (ratio 808 / 632); RentEase 1400×1050; Amrite Collections 1440×900 | `assets/projects/<id>/cover.jpg` |
 | Gallery screens | 1000–1400 px wide | `assets/projects/<id>/*.jpg` |
 | Social share card | 1200×630 | `assets/img/og-image.jpg` |
 | Favicons | 32, 180, 192, 512 px | `assets/img/` |
@@ -151,19 +151,20 @@ The logo is a simple “C” monogram on a navy-to-royal-blue rounded square. It
 
 ## 4. What is real, what is placeholder
 
-Everything factual on this site was taken from Charity’s public **Behance** profile and case studies, her **LinkedIn** profile, and the **CV and photo she supplied** (added December 2026). Nothing was invented — no clients, metrics, awards or dates were added.
+Everything factual on this site was taken from Charity’s public **Behance** profile and case studies, her **LinkedIn** profile, the **CV and photos she supplied** (added December 2026 and January 2027), and the **Amrite Collections live website** she designed (added January 2027). Nothing was invented — no clients, metrics, awards or dates were added.
 
 **Verified and real**
 
 - Name, positioning, the three role titles, contact email, phone number, Behance and LinkedIn URLs.
 - Portrait photo (`assets/img/charity-portrait.jpg`) and CV (`assets/Charity-Abohi-CV.pdf`) — both supplied by Charity. The CV content (3+ years’ experience; roles at Designcave, Analytica Haven, Tech4Dev and Vans Foundation Tech Stars; LL.B from Ambrose Alli University, 2011; certifications; skills and tools) is mirrored in the résumé fallback dialog.
-- All five case studies, in the requested order, with their exact Behance URLs:
+- The five Behance case studies, in the requested order, with their exact Behance URLs:
   1. RentEase — Smart Rental Mobile App (`/gallery/250908787/…`)
   2. EcoLoop — Sustainable Waste Management (`/gallery/251094997/…`), including its “Top 15 Real-World Solutions — Women Techsters Fellowship” recognition
   3. Zavixo (`/gallery/259520559/…`)
   4. Tendali — AI-Powered Caregiving App (`/gallery/241814539/…`), including 14 weeks / 52 screens and team of 5
   5. Choprite — Nutritional App (`/gallery/222807581/…`)
-- Project names, short descriptions, categories, teams, tools and stats shown on the cards are drawn from each Behance case study. All projects show the role **Product Designer**.
+  6. Amrite Collections — Luxury Jewellery & Accessories E-Commerce (`https://amritecollections.vercel.app/index.html`) — live website added January 2027; its card cover and lightbox screens are screenshots of the live site.
+- Project names, short descriptions, categories, teams, tools and stats shown on the Behance cards are drawn from each Behance case study; Amrite Collections’ description and screens come from its live website. All projects show the role **Product Designer**.
 
 **Placeholders (clearly labelled, easy to replace)**
 
@@ -179,7 +180,8 @@ The portrait and the CV are real files supplied by Charity — they are no longe
 - Covers/screens for EcoLoop, Zavixo, Tendali and Choprite are real assets captured from the public Behance case studies, cropped and re-encoded to JPEG (`tools/process-assets.ps1` documents every crop). Tiny Behance UI text inside a screenshot may not be legible at thumbnail size — the lightbox shows the full-resolution version.
 - Tendali’s cover was recomposed from the same real title artwork to avoid cutting a credits line in half; its full title slide is the first lightbox image.
 - Behance’s RentEase page is behind an age/owner gate and returned no modules, so no real RentEase screens exist on this site.
-- Charity’s portrait was resized from her supplied photo to a 4:5, 800×1000 JPEG with metadata stripped; the social share card was regenerated from `tools/og-card.html` using the same photo.
+- Charity’s portrait was resized from her supplied photo to a 4:5, 800×1000 JPEG with metadata stripped; the social share card was regenerated from `tools/og-card.html` using the same photo. The portrait and social card were refreshed in January 2027 with the updated photo she supplied.
+- Amrite Collections’ cover (`assets/projects/amrite/cover.jpg`, 1440×900) and six gallery screens (`hero`, `categories`, `collections`, `product`, `story`, `mobile`) are screenshots of the live site at `https://amritecollections.vercel.app/index.html`, captured at desktop (1440×900) and mobile (390×844) widths.
 
 ---
 
@@ -221,7 +223,7 @@ To re-create the setup on another Vercel account: <https://vercel.com/new> → I
 
 ### Publishing changes from this computer
 
-`tools/deploy-github.ps1` uploads every deployable file (45 at the time of writing: the site root files plus `assets/**`) to `ohonsbaby-cmyk/My-portfolio` through the GitHub API — no git or build tools needed. It reads the GitHub token from the `GITHUB_TOKEN` environment variable if one is set, and otherwise from `tools/.env` (already set up on this computer):
+`tools/deploy-github.ps1` uploads every deployable file (52 at the time of writing: the site root files plus `assets/**`) to `ohonsbaby-cmyk/My-portfolio` through the GitHub API — no git or build tools needed. It reads the GitHub token from the `GITHUB_TOKEN` environment variable if one is set, and otherwise from `tools/.env` (already set up on this computer):
 
 ```text
 GITHUB_TOKEN=github_pat_...
@@ -292,15 +294,16 @@ The structured data (JSON-LD: `Person`, `ProfilePage`, `ItemList`) is generated 
 - Visible keyboard focus rings, full keyboard support in the lightbox (← → Home End Esc) and dialogs (native `<dialog>` with focus management, Esc and backdrop click to close), ARIA labels on icon buttons and live regions for the slide counter and copy-email toast.
 - Colour pairings chosen for WCAG AA contrast on the navy/blue/teal palette; `prefers-reduced-motion` disables reveal/ticker/smooth-scroll motion; print stylesheet included.
 - Fully responsive: tested at 1440×900, 768×1024 and 390×844. Desktop navigation becomes a dropdown menu at ≤ 980 px; layouts reflow at 900, 680, 600 and 420 px.
-- Performance: no frameworks, no external requests, self-hosted variable fonts (~71 KB total), lazy-loaded below-the-fold images with explicit dimensions (no layout shift), ~3 MB total site weight.
+- Performance: no frameworks, no external requests, self-hosted variable fonts (~71 KB total), lazy-loaded below-the-fold images with explicit dimensions (no layout shift), ~3.9 MB total site weight.
 
 **Tested during the build**
 
 - Desktop 1440×900, tablet 768×1024, mobile 390×844: hero with the real portrait, projects, about, skills, process, contact, footer, Resume → CV PDF link, lightbox, mobile menu (open, link click, Esc, outside click). The résumé fallback dialog was tested before the CV was added.
-- All five Behance project links plus the Behance profile and LinkedIn profile open the correct pages; all `mailto:` buttons target `charitydesign12@gmail.com` with the pre-filled subject/body; `tel:` uses `+2348168884379`.
-- Lightbox for every gallery (EcoLoop 3, Zavixo 4, Tendali 6, Choprite 6): open, next/prev, thumbnails, counter, Esc/backdrop close.
+- All five Behance project links, the Amrite Collections live-site link, the Behance profile and the LinkedIn profile open the correct pages; all `mailto:` buttons target `charitydesign12@gmail.com` with the pre-filled subject/body; `tel:` uses `+2348168884379`.
+- Lightbox for every gallery (EcoLoop 3, Zavixo 4, Tendali 6, Choprite 6, Amrite Collections 6): open, next/prev, thumbnails, counter, Esc/backdrop close.
 - Local HTML validated while rendered: no `undefined`, `NaN`, `[object Object]` or missing asset references; zero console errors; JSON-LD parses.
 - December 2026 update: portrait photo, CV PDF, absolute canonical/OG URLs and regenerated social card added; verified locally and on the live Vercel deployment.
+- January 2027 update: new portrait photo (and regenerated social card) and the Amrite Collections project (live-site link, cover and six gallery screens) added; verified locally and on the live Vercel deployment.
 
 ---
 

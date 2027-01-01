@@ -142,6 +142,7 @@
     zavixo: { tint: "#EEE8FA", tint2: "#DED2F6", halo: "#D2C2F2" },
     tendali: { tint: "#E7EDFE", tint2: "#D0DCFC", halo: "#C1D1FB" },
     choprite: { tint: "#E2F2FC", tint2: "#C6E5FA", halo: "#B0DCF7" },
+    amrite: { tint: "#F4E6D8", tint2: "#EAD2BE", halo: "#E4C6AE" },
     fallback: { tint: "#EAF1FA", tint2: "#DCE8F7", halo: "#CBDDF4" }
   };
 
@@ -275,9 +276,12 @@
     var gallery = Array.isArray(project.gallery) ? project.gallery : [];
     var hasGallery = gallery.length > 0;
     var ratio = project.coverRatio || "808 / 632";
-    var imgW = project.id === "rentease" ? 1400 : 808;
-    var imgH = project.id === "rentease" ? 1050 : 632;
+    var imgW = project.coverWidth || (project.id === "rentease" ? 1400 : 808);
+    var imgH = project.coverHeight || (project.id === "rentease" ? 1050 : 632);
     var titleId = "project-" + project.id;
+    var linkUrl = project.url || project.behanceUrl;
+    var linkLabel = project.linkLabel || "View Case Study";
+    var linkSr = project.linkSr || (" for " + project.name + " on Behance (opens in a new tab)");
 
     var metaItems = [
       { label: "Role", value: project.role },
@@ -319,8 +323,8 @@
           "</dl>" +
           (project.placeholderNote ? '<p class="project__note">' + icon("info") + "<span>" + esc(project.placeholderNote) + "</span></p>" : "") +
           '<div class="project__actions">' +
-            '<a class="btn btn--primary" href="' + esc(project.behanceUrl) + '" target="_blank" rel="noopener noreferrer">View Case Study ' +
-              icon("arrowUpRight", "icon icon--ne") + '<span class="sr-only"> for ' + esc(project.name) + " on Behance (opens in a new tab)</span></a>" +
+            '<a class="btn btn--primary" href="' + esc(linkUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(linkLabel) + ' ' +
+              icon("arrowUpRight", "icon icon--ne") + '<span class="sr-only">' + esc(linkSr) + "</span></a>" +
             (hasGallery
               ? '<button class="btn btn--outline" type="button" data-gallery="' + esc(project.id) + '" aria-haspopup="dialog">' +
                   icon("expand") + "Preview Screens" + '<span class="sr-only"> for ' + esc(project.name) + " (" + gallery.length + " screens)</span></button>"
@@ -590,7 +594,7 @@
       '<ol class="resume__work">' +
         (C.projects || []).map(function (project, i) {
           return "<li><span class=\"resume__work-num\">" + pad2(i + 1) + "</span>" +
-            '<span><a href="' + esc(project.behanceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(project.name) + "</a> " +
+            '<span><a href="' + esc(project.url || project.behanceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(project.name) + "</a> " +
             "<small>— " + esc(project.subtitle) + "</small></span></li>";
         }).join("") +
       "</ol>";
@@ -644,7 +648,7 @@
             "@type": "ListItem",
             "position": i + 1,
             "name": project.name + " — " + project.subtitle,
-            "url": project.behanceUrl
+            "url": project.url || project.behanceUrl
           };
         })
       }
